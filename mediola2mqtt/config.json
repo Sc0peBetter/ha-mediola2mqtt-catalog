@@ -1,6 +1,6 @@
 {
     "name": "Mediola to MQTT",
-    "version": "1.2.3",
+    "version": "1.2.4",
     "image": "ghcr.io/sc0pebetter/mediola2mqtt-private",
     "slug": "mediola2mqtt",
     "description": "Homeassistant interface to Mediola AIO Gateway v4/v4+",
