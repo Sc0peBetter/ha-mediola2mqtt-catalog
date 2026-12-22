@@ -1,0 +1,88 @@
+{
+    "name": "Mediola to MQTT",
+    "version": "1.2.2",
+    "image": "ghcr.io/sc0pebetter/mediola2mqtt-private",
+    "slug": "mediola2mqtt",
+    "description": "Homeassistant interface to Mediola AIO Gateway v4/v4+",
+    "arch": ["amd64"],
+    "startup": "application",
+    "init": false,
+    "services": ["mqtt:need"],
+    "boot": "auto",
+    "host_network": true,
+    "options": {
+      "mediola": {
+        "host": "",
+        "password": ""
+      },
+      "mqtt": {
+        "host": "",
+        "port": 1883,
+        "username": "",
+        "password": "",
+        "discovery_prefix": "homeassistant",
+        "topic": "mediola",
+        "debug": false
+      },
+      "blinds": [ ],
+      "switches": [ ],
+      "buttons": [ ],
+      "templates": [ ]
+    },
+    "schema": {
+      "mediola": {
+        "host": "str",
+        "password": "password"
+      },
+      "mqtt": {
+        "host": "str",
+        "port": "int(0,65535)",
+        "username": "str",
+        "password": "password",
+        "discovery_prefix": "str",
+        "topic": "str",
+        "debug": "bool"
+      },
+      "blinds": [
+        {
+        "type": "match(ER|RT|IR)?",
+        "adr": "str?",
+        "name": "str?",
+        "template": "str?",
+        "open_value": "str?",
+        "close_value": "str?",
+        "stop_value": "str?",
+        "travel_time": "int(1,600)?"
+        }
+      ],
+      "switches": [
+        {
+        "type": "match(IT|IR)?",
+        "adr": "str?",
+        "name": "str?",
+        "on_value": "str?",
+        "off_value": "str?"
+        }
+      ],
+      "buttons": [
+        {
+        "type": "match(IT)?",
+        "adr": "str?"
+        }
+      ],
+      "templates": [
+        {
+        "tpl_name": "str",
+        "device_class": "str?",
+        "payload_open": "match(on|off|open|close|up|down|stop|upstep|downstep|manumode|automode|togglemode|longup|longdown|doubleup|doubledown|learn|onpulsemove|offpulsemove|asclose|asmove)?",
+        "payload_close": "match(on|off|open|close|up|down|stop|upstep|downstep|manumode|automode|togglemode|longup|longdown|doubleup|doubledown|learn|onpulsemove|offpulsemove|asclose|asmove)?",
+        "payload_stop": "match(on|off|open|close|up|down|stop|upstep|downstep|manumode|automode|togglemode|longup|longdown|doubleup|doubledown|learn|onpulsemove|offpulsemove|asclose|asmove)?",
+        "tilt_min": "int(0,100)?",
+        "tilt_max": "int(0,100)?",
+        "tilt_closed_value": "int(0,100)?",
+        "tilt_opened_value": "int(0,100)?",
+        "tilt_command_template": "str?"
+      }
+      ]
+    }
+}
